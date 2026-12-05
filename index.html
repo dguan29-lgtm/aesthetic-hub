@@ -2,9 +2,16 @@
 <html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aesthetic Hub — Visual Style Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Aesthetic Hub — 479 款视觉审美画廊</title>
+  <meta name="description" content="聚合去重五大顶级开源视觉与代码动画库，共 479 款独立视觉风格，一键导出 AI 视频五要素、网页前端设计规范与人物画风提示词。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Aesthetic Hub · 479 款视觉审美画廊与选品台" />
+  <meta property="og:description" content="一键导出 AI 视频五要素、高审美前端 Design Spec、人物渲染锚点与代码动画指令。" />
+  <meta property="og:image" content="og-cover.jpg" />
+  <meta name="theme-color" content="#000000" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="og-cover.jpg" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A0A0C'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='rgba(255,255,255,0.16)' stroke-width='2'/%3E%3Cpath d='M18 46L29.2 18H34.8L46 46H39.6L37.1 39.2H26.9L24.4 46H18ZM28.7 34.1H35.3L32 24.8L28.7 34.1Z' fill='%23FFFFFF'/%3E%3Ccircle cx='48' cy='18' r='5' fill='%23CCFF00'/%3E%3C/svg%3E" />
   <style>
     /* =====================================================================
@@ -216,9 +223,111 @@
     }
     .cta-btn:hover { opacity: 0.9; transform: translateY(-0.5px); }
 
+    /* 移动端专属横向场景切换条（桌面隐藏，≤900px 展示） */
+    .mobile-domain-bar {
+      display: none;
+    }
+
     @media (max-width: 900px) {
       .nav-links { display: none; }
-      .nav-inner { padding: 0 16px; }
+      .nav-inner { padding: 0 14px; gap: 10px; }
+      .mobile-domain-bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding: 8px 14px;
+        background: var(--glass);
+        backdrop-filter: saturate(180%) blur(18px);
+        -webkit-backdrop-filter: saturate(180%) blur(18px);
+        border-bottom: 1px solid var(--border);
+      }
+      .mobile-domain-bar::-webkit-scrollbar { display: none; }
+      .mobile-domain-bar .m-tab {
+        flex-shrink: 0;
+        height: 28px;
+        padding: 0 12px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--sub);
+        font-size: 12.5px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .mobile-domain-bar .m-tab.active {
+        background: var(--pill-active-bg);
+        color: var(--pill-active-ink);
+        border-color: var(--pill-active-bg);
+        font-weight: 600;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-search-btn .search-label,
+      .nav-search-btn .kbd,
+      #btnTheme .theme-label { display: none; }
+      .nav-search-btn { padding: 0 10px; }
+      .cta-btn { padding: 0 12px; font-size: 12px; }
+      .logo span:last-child { font-size: 14px; }
+      .showcase-section { padding: 16px 0 14px; }
+      .bento-section { padding: 4px 0 28px; }
+      .bento-hero { padding: 24px 18px; min-height: auto; border-radius: 18px; }
+      .bento-tile { padding: 14px; gap: 10px; border-radius: 14px; }
+      .tile-sub { font-size: 11px; }
+      .toolbar-inner { gap: 8px; }
+      .inline-search { width: 100%; flex: 1 1 180px; }
+      /* 防止 iOS Safari / 微信聚焦输入时自动缩放页面 */
+      .inline-search input { font-size: 16px; height: 34px; }
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 12px;
+        padding-bottom: calc(100px + env(safe-area-inset-bottom));
+      }
+      .card-frame { border-radius: 12px; }
+      .card-name { font-size: 13px; }
+      .card-row-2 { font-size: 11px; }
+      .poster-cover { padding: 12px; }
+      .poster-main .big-name { font-size: 15px; }
+      .poster-main .en-sub { font-size: 10px; }
+      .modal-backdrop { padding: 0; align-items: flex-end; }
+      .modal {
+        width: 100%;
+        max-height: 92vh;
+        border-radius: 22px 22px 0 0;
+        border-bottom: none;
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .modal-visual { min-height: 210px; max-height: 240px; }
+      .modal-visual img { max-height: 240px; }
+      .modal-body { padding: 18px 18px calc(26px + env(safe-area-inset-bottom)); gap: 14px; }
+      .modal-head h2 { font-size: 20px; }
+      .export-grid { grid-template-columns: 1fr; gap: 8px; }
+      .exp-card { padding: 13px 14px; }
+      .combo-dock {
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        padding: 7px 10px 7px 14px;
+        gap: 8px;
+        border-radius: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
+    /* 触屏设备：始终保留轻巧收藏按钮，取消仅靠 hover 才能看到的遮罩 */
+    @media (hover: none) {
+      .frame-hover-bar {
+        opacity: 1;
+        background: none;
+        pointer-events: none;
+        padding: 8px;
+      }
+      .hover-source, .hover-bottom { display: none; }
+      .hover-btns { margin-left: auto; pointer-events: auto; }
+      .float-circle { width: 28px; height: 28px; font-size: 12px; }
     }
 
     /* ========= 主容器 ========= */
@@ -1111,16 +1220,26 @@
       </div>
 
       <div class="nav-right">
-        <button class="nav-search-btn" id="btnFocusSearch">
-          <span>搜索 479 款风格…</span>
+        <button class="nav-search-btn" id="btnFocusSearch" aria-label="搜索风格">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <span class="search-label">搜索 479 款风格…</span>
           <span class="kbd mono">/</span>
         </button>
         <button class="nav-icon-btn" id="btnOnlyFav">★ <span id="favCount" class="mono">0</span></button>
-        <button class="nav-icon-btn" id="btnTheme" title="切换暗黑工作室 / Apple 极简白">◐ 模式</button>
+        <button class="nav-icon-btn" id="btnTheme" title="切换暗黑工作室 / Apple 极简白">◐<span class="theme-label"> 模式</span></button>
         <button class="cta-btn" id="btnSurprise">随机灵感</button>
       </div>
     </div>
   </nav>
+
+  <!-- 移动端专属场景切换条 -->
+  <div class="mobile-domain-bar" id="mobileDomainBar">
+    <button class="m-tab active" data-domain="">全部</button>
+    <button class="m-tab" data-domain="video_ai">🎬 AI 视频</button>
+    <button class="m-tab" data-domain="web_ui">💻 网页前端</button>
+    <button class="m-tab" data-domain="character">👤 人物画风</button>
+    <button class="m-tab" data-domain="code_motion">⚡ 代码动画</button>
+  </div>
 
   <!-- 2. 首屏电影级策展展带 -->
   <section class="showcase-section">
@@ -1331,17 +1450,28 @@
       }
 
       async function copyText(txt, label) {
-        try {
-          await navigator.clipboard.writeText(txt);
-        } catch {
-          const ta = document.createElement("textarea");
-          ta.value = txt;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          ta.remove();
+        let ok = false;
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(txt);
+            ok = true;
+          } catch {}
         }
-        showToast(`已复制 · ${label}`);
+        if (!ok) {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = txt;
+            ta.setAttribute("readonly", "");
+            ta.style.cssText = "position:fixed;top:-9999px;left:-9999px;font-size:16px;";
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            ta.setSelectionRange(0, txt.length);
+            ok = document.execCommand("copy");
+            ta.remove();
+          } catch {}
+        }
+        showToast(ok ? `已复制 · ${label}` : `请长按下方摘要手动复制`);
       }
 
       function saveFavs() {
@@ -1743,17 +1873,28 @@
         });
       }
 
+      function setDomain(dom, shouldScroll) {
+        state.domain = dom;
+        state.onlyFav = false;
+        document.getElementById("btnOnlyFav").classList.remove("active");
+        document.querySelectorAll("#navDomainLinks .nav-link").forEach((b) => {
+          b.classList.toggle("active", b.dataset.domain === dom);
+        });
+        document.querySelectorAll("#mobileDomainBar .m-tab").forEach((b) => {
+          b.classList.toggle("active", b.dataset.domain === dom);
+        });
+        applyFilters();
+        if (shouldScroll) document.getElementById("galleryAnchor").scrollIntoView({ behavior: "smooth" });
+      }
+
       // 事件绑定
       document.getElementById("navDomainLinks").addEventListener("click", (e) => {
         const btn = e.target.closest(".nav-link");
-        if (!btn) return;
-        document.querySelectorAll(".nav-link").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.domain = btn.dataset.domain;
-        state.onlyFav = false;
-        document.getElementById("btnOnlyFav").classList.remove("active");
-        applyFilters();
-        document.getElementById("galleryAnchor").scrollIntoView({ behavior: "smooth" });
+        if (btn) setDomain(btn.dataset.domain, true);
+      });
+      document.getElementById("mobileDomainBar").addEventListener("click", (e) => {
+        const btn = e.target.closest(".m-tab");
+        if (btn) setDomain(btn.dataset.domain, true);
       });
 
       document.getElementById("sourceTiles").addEventListener("click", (e) => {

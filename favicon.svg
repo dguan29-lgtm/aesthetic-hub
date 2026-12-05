@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#111214"/>
+  <!-- 暗房取景框四角 -->
+  <path d="M12 20V12H20M44 12H52V20M52 44V52H44M20 52H12V44" fill="none" stroke="#E5A93B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 策展色卡棱镜 -->
+  <rect x="20" y="21" width="7" height="22" rx="1.5" fill="#C8402F"/>
+  <rect x="28.5" y="18" width="7" height="28" rx="1.5" fill="#E5A93B"/>
+  <rect x="37" y="23" width="7" height="20" rx="1.5" fill="#4DA694"/>
+</svg>
